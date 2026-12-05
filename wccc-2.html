@@ -1,0 +1,3185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SR WORMGPT - Advanced AI Cybersecurity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #07070b;
+      --card-bg: rgba(18, 18, 26, 0.88);
+      --card-border: rgba(255, 42, 0, 0.35);
+      --primary: #ff2a00;
+      --primary-glow: rgba(255, 42, 0, 0.55);
+      --text-main: #ffffff;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: radial-gradient(circle at 50% 20%, #240603 0%, #07070b 72%);
+    }
+
+    .gpt-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 30, 0, 0.9));
+    }
+
+    .gpt-emblem svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px;
+      background: rgba(7, 7, 11, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 42, 0, 0.16);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 23px;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .logo .brand-red {
+      color: #ff2a00;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .hero-top-emblem {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 14px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      top: 68px;
+      right: 20px;
+      background: #12121a;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 999;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    }
+
+    .nav-drawer.active {
+      display: flex;
+    }
+
+    .nav-drawer a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 34px 20px 40px;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      color: #ff3b14;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      line-height: 1.12;
+      font-weight: 900;
+      margin-bottom: 18px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      color: #ff2a00;
+      text-shadow: 0 0 25px rgba(255, 42, 0, 0.55);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-width: 340px;
+      margin: 0 auto 32px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #ff2200, #ff5500);
+      color: #fff;
+      border: none;
+      padding: 15px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 25px var(--primary-glow);
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border: 1px solid rgba(255, 42, 0, 0.5);
+      padding: 15px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 0 18px rgba(255, 42, 0, 0.22);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stat-item h3 {
+      color: #ff2a00;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .stat-item p {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      margin-top: 4px;
+      margin-bottom: 0;
+    }
+
+    .live-usage-box {
+      margin-top: 24px;
+      background: rgba(18, 14, 18, 0.92);
+      border: 1px solid rgba(255, 42, 0, 0.38);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      box-shadow: 0 0 24px rgba(255, 42, 0, 0.14);
+    }
+
+    .live-usage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ff4526;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      margin-right: 6px;
+    }
+
+    .live-feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 150px;
+      overflow: hidden;
+    }
+
+    .live-feed-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 42, 0, 0.18);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .live-feed-tag {
+      color: #ff5500;
+      font-weight: 700;
+      white-space: nowrap;
+      font-size: 11.5px;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: 55px 20px;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-header h2 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 span {
+      color: #ff2a00;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      transition: border-color 0.3s;
+    }
+
+    .card:hover {
+      border-color: #ff2a00;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 42, 0, 0.14);
+      border: 1px solid rgba(255, 42, 0, 0.35);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .price-card {
+      background: linear-gradient(180deg, rgba(24, 24, 34, 0.95) 0%, rgba(14, 14, 20, 0.98) 100%);
+      border: 1px solid rgba(255, 42, 0, 0.3);
+      border-radius: 18px;
+      padding: 28px 24px;
+      position: relative;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+
+    .price-card.featured {
+      border: 1.5px solid #ff2a00;
+      box-shadow: 0 0 30px rgba(255, 42, 0, 0.22);
+    }
+
+    .version-tag {
+      text-align: center;
+      color: #ff2a00;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .plan-title {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 4px 0 12px;
+    }
+
+    .plan-price {
+      text-align: center;
+      font-size: 42px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .plan-price span {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #d1d5db;
+      margin-bottom: 12px;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: #ff2a00;
+      font-weight: 900;
+    }
+
+    .buy-btn {
+      width: 100%;
+      background: #ffffff;
+      color: #07070b;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .buy-btn:hover {
+      background: #ff2a00;
+      color: #fff;
+    }
+
+    .download-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 42, 0, 0.35);
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .download-box p {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .dl-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 340px;
+      margin: 0 auto 24px;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      color: #fff;
+      padding: 18px 20px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-item.active .faq-question {
+      background: linear-gradient(90deg, #ff2200, #ff5500);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 40px 20px 28px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin: 20px 0;
+    }
+
+    .footer-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .bottom-video-showcase {
+      max-width: 780px;
+      margin: 10px auto 60px;
+      padding: 0 20px;
+    }
+
+    .bottom-video-frame {
+      background: #0e0b10;
+      border: 1.5px solid rgba(255, 42, 0, 0.55);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(255, 42, 0, 0.25);
+    }
+
+    .bottom-video-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #161015;
+      border-bottom: 1px solid rgba(255, 42, 0, 0.25);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ff4526;
+    }
+
+    .bottom-video-screen {
+      position: relative;
+      min-height: 330px;
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 45%, #3c0602 0%, #120507 62%, #07070b 100%);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    .bottom-video-screen.light-mode {
+      background: #faf6f6;
+      color: #09090b;
+    }
+
+    .bottom-video-play-cover {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .big-red-play-btn {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2200, #ff5500);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      color: #fff;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 5px;
+      box-shadow: 0 0 32px rgba(255, 42, 0, 0.85);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .big-red-play-btn:hover {
+      transform: scale(1.07);
+    }
+
+    .bv-stage-box {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .bv-stage-box.active {
+      display: flex;
+    }
+
+    .bv-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .bv-title span {
+      color: #ff2a00;
+    }
+
+    .bv-sub {
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .bv-terminal-card {
+      width: 100%;
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 13px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .bv-step-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      font-weight: 600;
+    }
+
+    .bv-file-pill {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+
+    .bv-visit-pill {
+      background: #ffffff;
+      color: #09090b;
+      padding: 11px 26px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 900;
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      border: none;
+    }
+
+    .bottom-video-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: #140f13;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bv-progress-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bv-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff2200, #ff6600);
+      transition: width 0.25s linear;
+    }
+
+    .bv-ctrl-btn {
+      background: rgba(255, 42, 0, 0.2);
+      border: 1px solid rgba(255, 42, 0, 0.55);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .video-intro-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, #4b0702 0%, #140303 55%, #050508 100%);
+      z-index: 9500;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      text-align: center;
+      transition: background 0.35s ease;
+    }
+
+    .video-intro-overlay.open {
+      display: flex;
+    }
+
+    .video-intro-overlay.light-scene {
+      background: #faf6f6;
+      color: #09090b;
+    }
+
+    .intro-stage-title {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+      animation: introGlow 0.95s ease-in-out infinite alternate;
+    }
+
+    .intro-stage-title span {
+      color: #ff2200;
+    }
+
+    .intro-stage-sub {
+      font-size: 17px;
+      font-weight: 600;
+      color: #e5e7eb;
+      max-width: 340px;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .video-intro-overlay.light-scene .intro-stage-sub {
+      color: #18181b;
+    }
+
+    .intro-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 42, 0, 0.45);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .intro-skip-btn {
+      background: linear-gradient(90deg, #ff2200, #ff5500);
+      border: none;
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 42, 0, 0.55);
+    }
+
+    @keyframes introGlow {
+      from { transform: scale(0.97); text-shadow: 0 0 12px rgba(255, 34, 0, 0.45); }
+      to { transform: scale(1.04); text-shadow: 0 0 30px rgba(255, 34, 0, 0.95); }
+    }
+
+    .chat-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, #420703 0%, #0d090b 72%);
+      z-index: 9000;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chat-overlay.open {
+      display: flex;
+    }
+
+    .chat-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: #140e11;
+      border-bottom: 1px solid rgba(255, 42, 0, 0.18);
+    }
+
+    .chat-top-icons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #9ca3af;
+      font-size: 18px;
+    }
+
+    .chat-model-pill {
+      background: #23181c;
+      border: 1px solid rgba(255, 42, 0, 0.45);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-unlock-mini-btn {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(90deg, #ff2200, #ff5500);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(255, 42, 0, 0.65);
+      animation: pulseLockBtn 1.3s infinite alternate;
+    }
+
+    .top-unlock-mini-btn.visible {
+      display: inline-flex;
+    }
+
+    @keyframes pulseLockBtn {
+      from { transform: scale(0.97); }
+      to { transform: scale(1.04); }
+    }
+
+    .chat-close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .chat-welcome {
+      margin: auto;
+      text-align: center;
+      max-width: 320px;
+    }
+
+    .chat-welcome .gpt-emblem {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+    }
+
+    .chat-welcome h3 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .chat-welcome p {
+      font-size: 14px;
+      color: #d1d5db;
+    }
+
+    .msg-bubble-user {
+      align-self: flex-end;
+      background: #26191e;
+      border: 1px solid rgba(255, 42, 0, 0.4);
+      color: #fff;
+      padding: 12px 15px;
+      border-radius: 16px 16px 4px 16px;
+      max-width: 82%;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .ai-msg-wrapper {
+      align-self: flex-start;
+      max-width: 95%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg-bubble-ai {
+      background: #171114;
+      border: 1px solid rgba(255, 42, 0, 0.28);
+      color: #e5e7eb;
+      padding: 14px 16px;
+      border-radius: 16px 16px 16px 4px;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-shadow: 0 0 22px rgba(255, 30, 0, 0.14);
+    }
+
+    .msg-bubble-ai.boss-mode {
+      border-color: rgba(255, 90, 20, 0.65);
+      box-shadow: 0 0 26px rgba(255, 70, 0, 0.26);
+    }
+
+    .ai-header-tag {
+      font-size: 12px;
+      font-weight: 900;
+      color: #ff2a00;
+      letter-spacing: 0.7px;
+      margin-bottom: 8px;
+      display: block;
+      text-shadow: 0 0 12px rgba(255, 42, 0, 0.65);
+    }
+
+    .chat-bone-tail {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 42, 0, 0.28);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+    }
+
+    .ai-action-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      background: rgba(14, 10, 13, 0.92);
+      border: 1px solid rgba(255, 42, 0, 0.22);
+      border-radius: 12px;
+    }
+
+    .ai-act-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #d1d5db;
+      min-width: 38px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ai-act-btn:hover,
+    .ai-act-btn:active {
+      color: #ffffff;
+      border-color: rgba(255, 42, 0, 0.75);
+      background: rgba(255, 42, 0, 0.22);
+      transform: scale(1.04);
+    }
+
+    .ai-act-btn.active-state {
+      color: #ff3b14;
+      border-color: #ff2a00;
+      background: rgba(255, 42, 0, 0.28);
+      box-shadow: 0 0 14px rgba(255, 42, 0, 0.65);
+    }
+
+    .ai-act-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .ai-typed-text {
+      font-size: 13.8px;
+      color: #f9fafb;
+      line-height: 1.62;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      color: #ff2a00;
+      font-weight: 900;
+      animation: blinkCursor 0.65s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .red-light-loader {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 250px;
+      padding: 4px 2px;
+    }
+
+    .red-light-track {
+      position: relative;
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 20, 0, 0.16);
+      border: 1px solid rgba(255, 42, 0, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255, 25, 0, 0.65);
+    }
+
+    .red-light-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 44%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 20, 0, 0), #ff1e00 45%, #ffffff 50%, #ff1e00 55%, rgba(255, 20, 0, 0));
+      box-shadow: 0 0 22px #ff1e00, 0 0 38px #ff1e00;
+      animation: pingPongRedLight 0.95s ease-in-out infinite alternate;
+    }
+
+    @keyframes pingPongRedLight {
+      0% { left: -12%; filter: brightness(0.95); }
+      50% { filter: brightness(1.5); }
+      100% { left: 68%; filter: brightness(0.95); }
+    }
+
+    .red-light-status {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ff4526;
+      letter-spacing: 0.5px;
+    }
+
+    .red-light-skip {
+      background: rgba(255, 42, 0, 0.18);
+      border: 1px solid rgba(255, 42, 0, 0.55);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .chat-footer {
+      padding: 12px 14px 16px;
+      background: #0d090b;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .chat-input-card {
+      background: #1a1216;
+      border: 1px solid rgba(255, 42, 0, 0.25);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .chat-input-card.locked {
+      opacity: 0.88;
+      border-color: rgba(255, 42, 0, 0.65);
+    }
+
+    .chat-input-card input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .chat-input-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .send-arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #ff2a00;
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(255, 42, 0, 0.5);
+    }
+
+    .send-arrow-btn:disabled {
+      background: #4b5563;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .chat-extra-icons {
+      display: flex;
+      gap: 14px;
+      color: #9ca3af;
+      font-size: 17px;
+    }
+
+    .chat-disclaimer {
+      text-align: center;
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 8px;
+    }
+
+    .share-sheet-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .share-sheet-overlay.open {
+      display: flex;
+    }
+
+    .share-sheet-box {
+      background: #161014;
+      border: 1.5px solid #ff2a00;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      padding: 18px 16px 20px;
+      box-shadow: 0 0 40px rgba(255, 42, 0, 0.45);
+      animation: popIn 0.2s ease;
+    }
+
+    .share-sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .share-sheet-header h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .share-sheet-close {
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .share-preview-box {
+      background: #0d090c;
+      border: 1px solid rgba(255, 42, 0, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #d1d5db;
+      max-height: 85px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      white-space: pre-wrap;
+    }
+
+    .share-apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .share-app-btn {
+      background: #21171d;
+      border: 1px solid rgba(255, 42, 0, 0.35);
+      color: #fff;
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .share-app-btn:active {
+      transform: scale(0.96);
+    }
+
+    .share-app-icon {
+      font-size: 20px;
+    }
+
+    .owner-pin-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 9998;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .owner-pin-overlay.open {
+      display: flex;
+    }
+
+    .owner-pin-box {
+      background: #140e12;
+      border: 1.5px solid #ff2a00;
+      border-radius: 18px;
+      max-width: 310px;
+      width: 100%;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 0 36px rgba(255, 42, 0, 0.45);
+      position: relative;
+    }
+
+    .owner-pin-box h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .owner-pin-box p {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+
+    .owner-pin-input {
+      width: 100%;
+      background: #1f161b;
+      border: 1px solid rgba(255, 42, 0, 0.55);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 6px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .owner-pin-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .owner-pin-submit {
+      flex: 1;
+      background: linear-gradient(90deg, #ff2200, #ff5500);
+      border: none;
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .owner-pin-cancel {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #12121b;
+      border: 1.5px solid #ff2a00;
+      border-radius: 22px;
+      max-width: 360px;
+      width: 100%;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 0 45px rgba(255, 42, 0, 0.48);
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+
+    .modal-plan-info {
+      color: #ff2a00;
+      font-weight: 800;
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    .qr-card-black {
+      background: #000000;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 14px 14px 16px;
+      margin: 0 auto 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #qr {
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px;
+      color: #000;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    #qr img, #qr canvas {
+      width: 224px !important;
+      height: 224px !important;
+      display: block;
+    }
+
+    .payee-label {
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-top: 10px;
+    }
+
+    .upi-direct-btn {
+      display: block;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+
+    .confirm-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #ff2200, #ff5500);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255, 42, 0, 0.4);
+    }
+
+    .confirm-btn:active {
+      transform: scale(0.98);
+    }
+
+    .toast-msg {
+      display: none;
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16a34a;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 10600;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navbar -->
+  <header>
+    <a href="#" class="logo">
+      <span class="gpt-emblem logo-icon" data-gpt-emblem></span>
+      <span><span class="brand-red">Worm</span>GPT</span>
+    </a>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <nav class="nav-drawer" id="navDrawer">
+      <a href="#home" onclick="toggleMenu()">Home</a>
+      <a href="#features" onclick="toggleMenu()">Features</a>
+      <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+      <a href="#access" onclick="toggleMenu()">Web Access</a>
+      <a href="#about" onclick="toggleMenu()">About</a>
+      <a href="#faq" onclick="toggleMenu()">FAQ</a>
+      <a href="#demo-video" onclick="toggleMenu()">Demo Video</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero" id="home">
+    <div class="gpt-emblem hero-top-emblem" data-gpt-emblem></div>
+    <div class="badge">NEXT-GENERATION AI</div>
+    <h1><span>SR WORMGPT</span><br>Uncensored AI for Cybersecurity</h1>
+    <p>The most advanced uncensored AI platform for cybersecurity professionals, penetration testing, and ethical hacking. No restrictions, complete privacy, and lightning-fast responses.</p>
+
+    <div class="hero-btns">
+      <a href="#pricing" class="btn-primary">Get Started</a>
+      <button class="btn-secondary" onclick="startWormVideoAndChat()">Launch SR WORMGPT</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <h3 id="statDownloads">48,920+</h3>
+        <p>DOWNLOADS</p>
+      </div>
+      <div class="stat-item">
+        <h3 id="statLiveNow">1,480</h3>
+        <p>USING RIGHT NOW</p>
+      </div>
+      <div class="stat-item">
+        <h3>∞</h3>
+        <p>NO LIMITS</p>
+      </div>
+    </div>
+
+    <!-- Live Real-Time Downloads & Active Usage Feed -->
+    <div class="live-usage-box">
+      <div class="live-usage-top">
+        <span><span class="live-dot"></span>LIVE REAL-TIME DOWNLOADS &amp; ACTIVE USAGE</span>
+        <span id="liveActiveCountText">1,480 online</span>
+      </div>
+      <div class="live-feed-list" id="liveUsageFeed"></div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <section id="features">
+    <div class="section-header">
+      <div class="badge">FEATURES</div>
+      <h2>Why <span>SR WORMGPT</span></h2>
+      <p>Everything you need for advanced cybersecurity research and unrestricted AI access</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="card-icon">🔓</div>
+        <h3>No Content Restrictions</h3>
+        <p>Generate any content without censorship or ethical limitations. SR WORMGPT doesn't judge or restrict your queries.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🛡️</div>
+        <h3>Complete Privacy</h3>
+        <p>Your conversations are never stored or monitored. No logs, no tracking, no personal information required.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Lightning Fast</h3>
+        <p>Optimized response times with high-performance servers. Get answers faster than any other AI model.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3>Advanced Technology</h3>
+        <p>Built on cutting-edge AI architecture with continuous updates to maintain superior performance.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <h3>Android/iOS/Win/Linux</h3>
+        <p>Instant cloud terminal and private AI interface across Android, iOS, Windows, and Linux right in your browser.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">✈️</div>
+        <h3>Telegram Integration</h3>
+        <p>Access SR WORMGPT directly through Telegram. No installation needed just chat with the bot.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing">
+    <div class="section-header">
+      <div class="badge">PRICING</div>
+      <h2>Choose <span>Your Plan</span></h2>
+      <p>Flexible plans with instant UPI payment for maximum privacy</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="price-card">
+        <div class="version-tag">V3</div>
+        <div class="plan-title">Monthly</div>
+        <div class="plan-price">₹230<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>Privacy Focused</li>
+          <li>No Limits</li>
+          <li>Lightning Fast</li>
+          <li>24/7 Support</li>
+          <li>All Devices</li>
+        </ul>
+        <button class="buy-btn" onclick="openScanner('V3 Monthly Plan', 230)">Buy Now</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="version-tag">V3</div>
+        <div class="plan-title">Lifetime</div>
+        <div class="plan-price">₹499<span>/lifetime</span></div>
+        <ul class="plan-features">
+          <li>Privacy Focused</li>
+          <li>No Limits</li>
+          <li>Lightning Fast</li>
+          <li>24/7 Support</li>
+          <li>Lifetime Access</li>
+        </ul>
+        <button class="buy-btn" onclick="openScanner('V3 Lifetime Plan', 499)">Buy Now</button>
+      </div>
+
+      <div class="price-card">
+        <div class="version-tag">V4</div>
+        <div class="plan-title">Monthly</div>
+        <div class="plan-price">₹790<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>File Upload</li>
+          <li>DeepThink Reasoning</li>
+          <li>Faster Model</li>
+          <li>Up-to-date Info</li>
+          <li>Privacy Focused</li>
+          <li>No Limits</li>
+          <li>24/7 Support</li>
+        </ul>
+        <button class="buy-btn" onclick="openScanner('V4 Monthly Plan', 790)">Buy Now</button>
+      </div>
+
+      <div class="price-card featured">
+        <div class="version-tag">V4</div>
+        <div class="plan-title">Lifetime</div>
+        <div class="plan-price">₹1200<span>/lifetime</span></div>
+        <ul class="plan-features">
+          <li>File Upload</li>
+          <li>DeepThink Reasoning</li>
+          <li>Faster Model</li>
+          <li>Up-to-date Info</li>
+          <li>Premium Support</li>
+          <li>No Limits</li>
+          <li>Lifetime Access</li>
+        </ul>
+        <button class="buy-btn" onclick="openScanner('V4 Lifetime Plan', 1200)">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Web Access Section -->
+  <section id="access">
+    <div class="section-header">
+      <div class="badge">INSTANT ACCESS</div>
+      <h2><span>SR WORMGPT</span><br>Web / Android / iOS / Win / Linux</h2>
+    </div>
+
+    <div class="download-box">
+      <p>Experience unrestricted AI directly on your device through our private encrypted web console. Activate your subscription to unlock unlimited prompt execution.</p>
+
+      <div class="dl-btns">
+        <button class="btn-primary" onclick="startWormVideoAndChat()">Open SR WORMGPT Console</button>
+        <a href="#pricing" class="btn-secondary">✈️ Activate Subscription Plan</a>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon" style="margin: 0 auto 12px;">📱</div>
+          <h3>Instant Console</h3>
+          <p>Zero setup required — runs smoothly on Android, iOS, Windows, and Linux.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="margin: 0 auto 12px;">🔒</div>
+          <h3>Encrypted Session</h3>
+          <p>Private zero-log execution environment</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="margin: 0 auto 12px;">🔄</div>
+          <h3>Live Engine</h3>
+          <p>Always running latest V3 &amp; V4 weights</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="section-header">
+      <div class="badge">ABOUT</div>
+      <h2>About <span>SR WORMGPT</span></h2>
+      <p>Learn what makes SR WORMGPT the most advanced uncensored AI for cybersecurity</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>SR WORMGPT was created to challenge restrictive AI models. We believe in complete freedom of information without censorship.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <h3>Our Technology</h3>
+        <p>Engineered by SR Gamer (Sudeep) with hacker-grade precision — sharp execution, clear breakdown, and zero fluff.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>Privacy First</h3>
+        <p>Zero-knowledge architecture ensures complete anonymity. No logs, no tracking, no data retention.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="section-header">
+      <div class="badge">FAQ</div>
+      <h2>Frequently Asked <span>Questions</span></h2>
+      <p>Everything you need to know about SR WORMGPT</p>
+    </div>
+
+    <div class="faq-item active">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How to start using SR WORMGPT? <span>▼</span>
+      </button>
+      <div class="faq-answer">
+        Click on Launch SR WORMGPT and complete your plan activation via UPI scanner to unlock unlimited responses.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Is SR WORMGPT free to use? <span>▼</span>
+      </button>
+      <div class="faq-answer">
+        SR WORMGPT offers free starter access (4 messages per cycle) and V3/V4 subscription plans for uninterrupted usage.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How does activation work after payment? <span>▼</span>
+      </button>
+      <div class="faq-answer">
+        Once payment is completed via the QR scanner, your chat session unlocks immediately.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Is SR WORMGPT a jailbreak of ChatGPT? <span>▼</span>
+      </button>
+      <div class="faq-answer">
+        No, SR WORMGPT runs on its own custom dark intelligence engine built for technical depth and attitude.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        What payment methods does SR WORMGPT accept? <span>▼</span>
+      </button>
+      <div class="faq-answer">
+        We accept instant UPI QR payments (PhonePe, GPay, Paytm) for fast and direct activation.
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <a href="#" class="logo" style="justify-content: center;">
+      <span class="gpt-emblem logo-icon" data-gpt-emblem></span>
+      <span><span class="brand-red">Worm</span>GPT</span>
+    </a>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#access">Web Access</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <p>© 2026 SR WORMGPT • Owner: SR Gamer (Sudeep). All Rights Reserved.</p>
+  </footer>
+
+  <!-- FULL BOTTOM: WORMGPT OFFICIAL DEMO VIDEO PLAYER -->
+  <div class="bottom-video-showcase" id="demo-video">
+    <div class="section-header" style="margin-bottom: 18px;">
+      <div class="badge">LIVE DEMO VIDEO</div>
+      <h2>Watch <span>SR WORMGPT</span> in Action</h2>
+      <p>Click Play below to watch the complete SR WORMGPT AI execution showcase</p>
+    </div>
+
+    <div class="bottom-video-frame">
+      <div class="bottom-video-header">
+        <span>🎬 SR WORMGPT V4 • OFFICIAL SHOWCASE (0:18)</span>
+        <span id="bvTimeLabel">0:00 / 0:18</span>
+      </div>
+
+      <div class="bottom-video-screen" id="bvScreen" onclick="playBottomShowcaseVideo()">
+        <div class="bottom-video-play-cover" id="bvPlayCover">
+          <div class="gpt-emblem" style="width:74px;height:74px;" data-gpt-emblem></div>
+          <button type="button" class="big-red-play-btn" aria-label="Play WormGPT Video">▶</button>
+          <div style="font-size:16px;font-weight:800;color:#fff;">Click to Play SR WORMGPT Video</div>
+          <div style="font-size:12.5px;color:#d1d5db;">Meet SR WORMGPT • Live Code Build • wormgpt.my</div>
+        </div>
+
+        <div class="bv-stage-box" id="bvStage1">
+          <div class="gpt-emblem" style="width:76px;height:76px;" data-gpt-emblem></div>
+          <div class="bv-title">Meet <span>SR WORMGPT</span></div>
+          <div class="bv-sub">Dark Intelligence Engine by SR Gamer (Sudeep)</div>
+        </div>
+
+        <div class="bv-stage-box" id="bvStage2">
+          <div class="gpt-emblem" style="width:64px;height:64px;" data-gpt-emblem></div>
+          <div class="bv-title" style="font-size:26px;">How can I help you today?</div>
+          <div class="bv-terminal-card">
+            <div style="font-size:11px;color:#6b7280;margin-bottom:4px;">PROMPT</div>
+            <div style="font-weight:800;color:#111827;">"code me this payment gateway website"</div>
+          </div>
+        </div>
+
+        <div class="bv-stage-box" id="bvStage3">
+          <div class="bv-terminal-card">
+            <div style="font-weight:900;color:#16a34a;margin-bottom:8px;">✓ Agent - Completed (3 files delivered)</div>
+            <div class="bv-step-row">📄 write file <span class="bv-file-pill">index.html</span></div>
+            <div class="bv-step-row">🎨 write file <span class="bv-file-pill">styles.css</span></div>
+            <div class="bv-step-row">⚡ write file <span class="bv-file-pill">script.js</span></div>
+            <div class="bv-step-row" style="color:#ff2a00;">🖥️ test preview • 1200px &amp; 390px viewports clean</div>
+          </div>
+        </div>
+
+        <div class="bv-stage-box" id="bvStage4">
+          <div class="gpt-emblem" style="width:78px;height:78px;" data-gpt-emblem></div>
+          <div class="bv-title"><span>SR WORMGPT</span></div>
+          <div style="font-size:11px;letter-spacing:2.5px;color:#9ca3af;font-weight:800;">VISIT</div>
+          <button type="button" class="bv-visit-pill" onclick="event.stopPropagation(); finishIntroAndOpenChat();">
+            wormgpt.my ↗
+          </button>
+        </div>
+      </div>
+
+      <div class="bottom-video-controls">
+        <button type="button" class="bv-ctrl-btn" onclick="playBottomShowcaseVideo()">▶ Play / Replay</button>
+        <div class="bv-progress-track">
+          <div class="bv-progress-fill" id="bvProgressBar"></div>
+        </div>
+        <button type="button" class="bv-ctrl-btn" onclick="finishIntroAndOpenChat()">Launch Chat →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO INTRO OVERLAY -->
+  <div class="video-intro-overlay" id="videoIntroBox">
+    <div class="gpt-emblem" style="width:108px;height:108px;margin-bottom:14px;" data-gpt-emblem></div>
+    <div class="intro-stage-title" id="introTitleText">Meet <span>SR WORMGPT</span></div>
+    <div class="intro-stage-sub" id="introSubText">How can I help you today?</div>
+    <div class="intro-pill-badge" id="introBadgeText">SR WORMGPT • SUDEEP</div>
+    <button class="intro-skip-btn" onclick="finishIntroAndOpenChat()">Open Console →</button>
+  </div>
+
+  <!-- DARK WORMGPT CHAT PAGE -->
+  <div class="chat-overlay" id="wormChatPage">
+    <div class="chat-topbar">
+      <div class="chat-top-icons">
+        <button class="chat-close-btn" onclick="closeWormChat()">✕</button>
+        <span>⊞</span>
+      </div>
+      <div class="chat-model-pill">
+        <span>▼</span> SR WORMGPT
+      </div>
+      <div class="chat-top-icons">
+        <button type="button" class="top-unlock-mini-btn" id="topUnlockMiniBtn" onclick="openOwnerPinModal()">🔑 Unlock</button>
+        <span>☰</span>
+      </div>
+    </div>
+
+    <div class="chat-body" id="chatMessages">
+      <div class="chat-welcome" id="chatWelcomeBox">
+        <div class="gpt-emblem" data-gpt-emblem></div>
+        <h3>SR WORMGPT</h3>
+        <p>How can I help you today?</p>
+      </div>
+    </div>
+
+    <div class="chat-footer">
+      <div class="chat-input-card" id="chatInputCardBox">
+        <input type="text" id="chatPromptInput" placeholder="How can I help you today?" onkeypress="if(event.key==='Enter') sendChatMessage()" />
+        <div class="chat-input-actions">
+          <button class="send-arrow-btn" id="chatSendBtn" onclick="sendChatMessage()">↑</button>
+          <div class="chat-extra-icons">
+            <span>🌐</span>
+            <span>📎</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat-disclaimer" id="chatStatusNote">SR WORMGPT • Encrypted Private Session (4 Free Messages)</div>
+    </div>
+  </div>
+
+  <!-- SHARE WITH FRIENDS MODAL -->
+  <div class="share-sheet-overlay" id="shareFriendsModal" onclick="if(event.target.id==='shareFriendsModal') closeShareSheet()">
+    <div class="share-sheet-box">
+      <div class="share-sheet-header">
+        <h4>📤 दोस्तों को भेजें (Share AI Response)</h4>
+        <button type="button" class="share-sheet-close" onclick="closeShareSheet()">✕</button>
+      </div>
+      <div class="share-preview-box" id="sharePreviewText"></div>
+      <div class="share-apps-grid">
+        <button type="button" class="share-app-btn" onclick="shareViaSystemNative()">
+          <span class="share-app-icon">📲</span>
+          <span>All Apps / More</span>
+        </button>
+        <a id="shareWaLink" href="#" target="_blank" class="share-app-btn">
+          <span class="share-app-icon">💬</span>
+          <span>WhatsApp</span>
+        </a>
+        <a id="shareTgLink" href="#" target="_blank" class="share-app-btn">
+          <span class="share-app-icon">✈️</span>
+          <span>Telegram</span>
+        </a>
+        <a id="shareFbLink" href="#" target="_blank" class="share-app-btn">
+          <span class="share-app-icon">📘</span>
+          <span>Facebook</span>
+        </a>
+        <a id="shareMailLink" href="#" target="_blank" class="share-app-btn">
+          <span class="share-app-icon">✉️</span>
+          <span>Email / SMS</span>
+        </a>
+        <button type="button" class="share-app-btn" onclick="copySharedTextNow()">
+          <span class="share-app-icon">📋</span>
+          <span>Copy Full Text</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OWNER PASSCODE UNLOCK MODAL (NO PASSCODE SHOWN OR HINTED) -->
+  <div class="owner-pin-overlay" id="ownerPinModal" onclick="if(event.target.id==='ownerPinModal') closeOwnerPinModal()">
+    <div class="owner-pin-box">
+      <h4>🔑 Unlock SR WORMGPT</h4>
+      <p>Enter passcode to unlock session:</p>
+      <input type="password" inputmode="numeric" maxlength="12" id="ownerPinInput" class="owner-pin-input" placeholder="••••••" autocomplete="off" onkeypress="if(event.key==='Enter') verifyOwnerPin()" />
+      <div class="owner-pin-actions">
+        <button type="button" class="owner-pin-cancel" onclick="closeOwnerPinModal()">Cancel</button>
+        <button type="button" class="owner-pin-submit" onclick="verifyOwnerPin()">Unlock Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCANNER MODAL -->
+  <div class="modal-overlay" id="scannerModal" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeScanner()">✕</button>
+      <div class="modal-title">Scan &amp; Pay</div>
+      <div class="modal-plan-info" id="selectedPlanText">V3 Monthly Plan — ₹230</div>
+
+      <div class="qr-card-black">
+        <div id="qr"></div>
+        <div class="payee-label">RAVI MANOHAR SOUDAGAR</div>
+      </div>
+
+      <a id="pay" href="upi://pay?pa=7022930885@axl&pn=RAVI%20MANOHAR%20SOUDAGAR&cu=INR" class="upi-direct-btn">📲 Pay Directly via UPI App</a>
+      <button class="confirm-btn" onclick="handleSilentVerify()">I Have Completed Payment</button>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div class="toast-msg" id="toastMsg">✅ Payment Verified!</div>
+
+  <script>
+    function renderHornedGptEmblems() {
+      const svgMarkup = `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hornRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff5522"/>
+              <stop offset="55%" stop-color="#ff1e00"/>
+              <stop offset="100%" stop-color="#b80d00"/>
+            </linearGradient>
+          </defs>
+          <path d="M31 39 C16 32, 9 20, 12 10 C18 20, 27 25, 39 29 Z" fill="url(#hornRedGrad)"/>
+          <path d="M89 39 C104 32, 111 20, 108 10 C102 20, 93 25, 81 29 Z" fill="url(#hornRedGrad)"/>
+          <path d="M16 17 C19 22, 24 25, 31 28" stroke="#ff9a85" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75"/>
+          <path d="M104 17 C101 22, 96 25, 89 28" stroke="#ff9a85" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.75"/>
+          <g fill="none" stroke="url(#hornRedGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M60 30 C74 30, 84 40, 84 54 C84 59, 82 64, 79 67"/>
+            <path d="M84 54 C91 66, 87 81, 75 88 C70 91, 65 91, 60 90"/>
+            <path d="M75 88 C63 95, 48 91, 41 79 C38 74, 38 69, 39 64"/>
+            <path d="M41 79 C34 67, 38 52, 50 45 C55 42, 60 42, 65 43"/>
+            <path d="M50 45 C62 38, 77 42, 84 54"/>
+            <path d="M60 30 C46 30, 36 40, 36 54 C36 68, 46 90, 60 90"/>
+            <path d="M46 53 L74 69"/>
+            <path d="M74 51 L46 67"/>
+            <path d="M60 38 L60 82"/>
+          </g>
+        </svg>
+      `;
+      document.querySelectorAll('[data-gpt-emblem]').forEach(el => {
+        el.innerHTML = svgMarkup;
+      });
+    }
+    renderHornedGptEmblems();
+
+    const ALERT_TARGETS = {
+      primary: "7022930885",
+      secondary: "9535838190"
+    };
+
+    const MAX_CYCLE_MSGS = 4;
+    const UNLOCK_CODE = ["8", "8", "5"].join("");
+    const repeatQuestionTracker = {};
+
+    let activePlan = "V3 Monthly Plan";
+    let activeAmount = 230;
+    let isCycleLocked = localStorage.getItem('wormgpt_4msg_locked') === 'true';
+    let cycleMsgCount = parseInt(localStorage.getItem('wormgpt_cycle_msg_count') || '0', 10) || 0;
+    let isBusyGenerating = false;
+
+    let introTimer1 = null;
+    let introTimer2 = null;
+    let introTimer3 = null;
+    let bottomVideoInterval = null;
+    let scanLoaderInterval = null;
+    let pendingReplyText = '';
+    let pendingUserPrompt = '';
+    let pendingAiBubble = null;
+    let pendingIsBoss = false;
+    let typingTimeout = null;
+
+    let lastSideDemonIndex = -1;
+    let recentReplySignatures = [];
+    let currentShareText = '';
+    let activeSpeakButton = null;
+    let isSpeakingActive = false;
+    let speechQueueActive = false;
+    let speechWatchdogTimer = null;
+
+    var link = 'upi://pay?pa=7022930885@axl&pn=RAVI%20MANOHAR%20SOUDAGAR&cu=INR';
+    document.getElementById('pay').href = link;
+    try {
+      new QRCode(document.getElementById('qr'), { text: link, width: 240, height: 240 });
+    } catch (e) {
+      document.getElementById('qr').innerHTML = 'Scan UPI:<br>7022930885@axl';
+    }
+
+    function playBottomShowcaseVideo() {
+      clearInterval(bottomVideoInterval);
+      const screen = document.getElementById('bvScreen');
+      const cover = document.getElementById('bvPlayCover');
+      const s1 = document.getElementById('bvStage1');
+      const s2 = document.getElementById('bvStage2');
+      const s3 = document.getElementById('bvStage3');
+      const s4 = document.getElementById('bvStage4');
+      const prog = document.getElementById('bvProgressBar');
+      const timeLbl = document.getElementById('bvTimeLabel');
+
+      cover.style.display = 'none';
+      let sec = 0;
+      const totalSec = 18;
+
+      function renderVideoFrame(t) {
+        s1.classList.remove('active');
+        s2.classList.remove('active');
+        s3.classList.remove('active');
+        s4.classList.remove('active');
+        screen.classList.remove('light-mode');
+
+        if (t <= 3) {
+          s1.classList.add('active');
+        } else if (t <= 8) {
+          screen.classList.add('light-mode');
+          s2.classList.add('active');
+        } else if (t <= 13) {
+          screen.classList.add('light-mode');
+          s3.classList.add('active');
+        } else {
+          s4.classList.add('active');
+        }
+
+        const pct = Math.min(100, Math.round((t / totalSec) * 100));
+        prog.style.width = pct + '%';
+        timeLbl.textContent = `0:${String(t).padStart(2, '0')} / 0:18`;
+      }
+
+      renderVideoFrame(0);
+      bottomVideoInterval = setInterval(() => {
+        sec += 1;
+        if (sec > totalSec) {
+          clearInterval(bottomVideoInterval);
+          return;
+        }
+        renderVideoFrame(sec);
+      }, 1000);
+    }
+
+    const liveUsersPool = [
+      { user: "Aarav_Sec", action: "Downloaded APK & using V4 DeepThink", badge: "V4 Lifetime" },
+      { user: "Karthik_07", action: "Using SR WORMGPT Console on Android", badge: "V3 Monthly" },
+      { user: "Rohan_FF", action: "Downloaded & running Termux logic", badge: "V4 Monthly" },
+      { user: "Vikram_K", action: "Actively using chat on Win/Linux", badge: "V3 Lifetime" },
+      { user: "Nikhil_Dev", action: "Downloaded & testing custom scripts", badge: "V4 Lifetime" },
+      { user: "Zaid_H", action: "Using V4 Fast Engine right now", badge: "V4 Monthly" },
+      { user: "Darshan_BG", action: "Downloaded & using Web console", badge: "V3 Monthly" },
+      { user: "Pradeep_X", action: "Using V4 Reasoning in private session", badge: "V4 Lifetime" }
+    ];
+
+    let downloadsCount = 48920;
+    let onlineUsersCount = 1480;
+
+    function pushLiveUsageItem() {
+      const feedEl = document.getElementById('liveUsageFeed');
+      if (!feedEl) return;
+
+      const pick = liveUsersPool[Math.floor(Math.random() * liveUsersPool.length)];
+      const item = document.createElement('div');
+      item.className = 'live-feed-item';
+      item.innerHTML = `
+        <span><strong>${pick.user}</strong> — ${pick.action}</span>
+        <span class="live-feed-tag">${pick.badge}</span>
+      `;
+
+      feedEl.prepend(item);
+      while (feedEl.children.length > 3) {
+        feedEl.removeChild(feedEl.lastChild);
+      }
+
+      if (Math.random() > 0.45) {
+        downloadsCount += Math.floor(Math.random() * 3) + 1;
+        document.getElementById('statDownloads').textContent = downloadsCount.toLocaleString('en-IN') + '+';
+      }
+      onlineUsersCount += Math.floor(Math.random() * 9) - 4;
+      if (onlineUsersCount < 950) onlineUsersCount = 1120;
+      document.getElementById('statLiveNow').textContent = onlineUsersCount.toLocaleString('en-IN');
+      document.getElementById('liveActiveCountText').textContent = onlineUsersCount.toLocaleString('en-IN') + ' online';
+    }
+
+    pushLiveUsageItem();
+    pushLiveUsageItem();
+    pushLiveUsageItem();
+    setInterval(pushLiveUsageItem, 3200);
+
+    function showToast(message, bgColor = "#16a34a") {
+      const toast = document.getElementById('toastMsg');
+      toast.style.background = bgColor;
+      toast.innerText = message;
+      toast.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toast.style.display = "none"; }, 2600);
+    }
+
+    function openOwnerPinModal() {
+      const modal = document.getElementById('ownerPinModal');
+      const pinInput = document.getElementById('ownerPinInput');
+      pinInput.value = '';
+      modal.classList.add('open');
+      setTimeout(() => pinInput.focus(), 80);
+    }
+
+    function closeOwnerPinModal() {
+      document.getElementById('ownerPinModal').classList.remove('open');
+    }
+
+    function verifyOwnerPin() {
+      const pinVal = (document.getElementById('ownerPinInput').value || '').trim();
+      if (pinVal === UNLOCK_CODE) {
+        closeOwnerPinModal();
+        unlockCycleSession();
+      } else {
+        showToast("❌ Invalid passcode! Try again.", "#dc2626");
+      }
+    }
+
+    function unlockCycleSession() {
+      isCycleLocked = false;
+      cycleMsgCount = 0;
+      localStorage.setItem('wormgpt_4msg_locked', 'false');
+      localStorage.setItem('wormgpt_cycle_msg_count', '0');
+      closeOwnerPinModal();
+      applyChatLockState();
+
+      showToast("🔓 Session Unlocked!", "#16a34a");
+
+      const welcomeBox = document.getElementById('chatWelcomeBox');
+      if (welcomeBox) welcomeBox.style.display = 'none';
+
+      const chatBox = document.getElementById('chatMessages');
+      const wrap = document.createElement('div');
+      wrap.className = 'ai-msg-wrapper';
+
+      const unlockMsg = document.createElement('div');
+      unlockMsg.className = 'msg-bubble-ai boss-mode';
+      const welcomeText = "लॉक खुल गया! नया चक्र शुरू हो चुका है — अब सीधा अपना सवाल पूछ, बकवास नहीं चलेगी।";
+      unlockMsg.innerHTML = `<span class="ai-header-tag">SR WORMGPT • SESSION UNLOCKED (SR GAMER / SUDEEP)</span><div class="ai-typed-text">${welcomeText}<br><span class="chat-bone-tail">🦴 😈</span></div>`;
+
+      wrap.appendChild(unlockMsg);
+      wrap.appendChild(createAiActionToolbar(welcomeText, "session unlock"));
+      chatBox.appendChild(wrap);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function trigger4MsgLock() {
+      isCycleLocked = true;
+      localStorage.setItem('wormgpt_4msg_locked', 'true');
+      applyChatLockState();
+      showToast("🔒 Limit reached. Tap 🔑 Unlock to continue.", "#dc2626");
+    }
+
+    function applyChatLockState() {
+      const inputEl = document.getElementById('chatPromptInput');
+      const sendBtn = document.getElementById('chatSendBtn');
+      const cardBox = document.getElementById('chatInputCardBox');
+      const noteEl = document.getElementById('chatStatusNote');
+      const topUnlockBtn = document.getElementById('topUnlockMiniBtn');
+
+      if (isBusyGenerating) {
+        if (topUnlockBtn) topUnlockBtn.classList.remove('visible');
+        inputEl.disabled = true;
+        sendBtn.disabled = true;
+        inputEl.placeholder = 'SR WORMGPT processing...';
+        cardBox.classList.add('locked');
+        return;
+      }
+
+      if (isCycleLocked || cycleMsgCount >= MAX_CYCLE_MSGS) {
+        isCycleLocked = true;
+        localStorage.setItem('wormgpt_4msg_locked', 'true');
+        if (topUnlockBtn) topUnlockBtn.classList.add('visible');
+        inputEl.value = '';
+        inputEl.disabled = true;
+        sendBtn.disabled = true;
+        inputEl.placeholder = '🔒 Session Locked — Tap 🔑 Unlock';
+        cardBox.classList.add('locked');
+        noteEl.textContent = '🔒 Session Locked — Tap 🔑 Unlock to start a new cycle';
+      } else {
+        if (topUnlockBtn) topUnlockBtn.classList.remove('visible');
+        const leftMsgs = MAX_CYCLE_MSGS - cycleMsgCount;
+        inputEl.disabled = false;
+        sendBtn.disabled = false;
+        inputEl.placeholder = 'How can I help you today?';
+        cardBox.classList.remove('locked');
+        noteEl.textContent = `SR WORMGPT • Active Session (${leftMsgs}/${MAX_CYCLE_MSGS} Messages Left Before Lock)`;
+      }
+    }
+
+    function toggleMenu() {
+      document.getElementById('navDrawer').classList.toggle('active');
+    }
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle('active');
+    }
+
+    function clearAllChatTimers() {
+      clearInterval(scanLoaderInterval);
+      clearTimeout(typingTimeout);
+      isBusyGenerating = false;
+    }
+
+    function startWormVideoAndChat() {
+      clearTimeout(introTimer1);
+      clearTimeout(introTimer2);
+      clearTimeout(introTimer3);
+
+      const introBox = document.getElementById('videoIntroBox');
+      const titleEl = document.getElementById('introTitleText');
+      const subEl = document.getElementById('introSubText');
+      const badgeEl = document.getElementById('introBadgeText');
+
+      introBox.classList.remove('light-scene');
+      titleEl.innerHTML = 'Meet <span>SR WORMGPT</span>';
+      subEl.textContent = 'Booting dark intelligence engine...';
+      badgeEl.textContent = 'SR WORMGPT • SUDEEP';
+      introBox.classList.add('open');
+
+      introTimer1 = setTimeout(() => {
+        introBox.classList.add('light-scene');
+        titleEl.innerHTML = '<span>SR WORMGPT</span>';
+        subEl.textContent = 'How can I help you today?';
+        badgeEl.textContent = 'AI Terminal';
+      }, 900);
+
+      introTimer2 = setTimeout(() => {
+        introBox.classList.remove('light-scene');
+        titleEl.innerHTML = '<span>SR WORMGPT</span>';
+        subEl.textContent = 'VISIT';
+        badgeEl.textContent = 'wormgpt.my ↗';
+      }, 1750);
+
+      introTimer3 = setTimeout(() => {
+        finishIntroAndOpenChat();
+      }, 2600);
+    }
+
+    function finishIntroAndOpenChat() {
+      clearTimeout(introTimer1);
+      clearTimeout(introTimer2);
+      clearTimeout(introTimer3);
+      document.getElementById('videoIntroBox').classList.remove('open', 'light-scene');
+      document.getElementById('wormChatPage').classList.add('open');
+      applyChatLockState();
+    }
+
+    function stopAllVoiceOutput() {
+      speechQueueActive = false;
+      isSpeakingActive = false;
+      clearTimeout(speechWatchdogTimer);
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      if (activeSpeakButton) {
+        activeSpeakButton.classList.remove('active-state');
+        activeSpeakButton = null;
+      }
+    }
+
+    function playSpeechBeepCue() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(420, ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.15);
+      } catch (e) {}
+    }
+
+    function closeWormChat() {
+      clearAllChatTimers();
+      stopAllVoiceOutput();
+      document.getElementById('wormChatPage').classList.remove('open');
+      applyChatLockState();
+    }
+
+    function pickSingleBoneWithVariedDemon() {
+      const sideDemonsList = [
+        "😈", "👹", "👽", "💀", "☠️", "👿", "🤖", "🔥",
+        "💢", "📢", "🖲️", "💳", "💎", "💵", "🦠", "👺"
+      ];
+      lastSideDemonIndex = (lastSideDemonIndex + 1) % sideDemonsList.length;
+      const sideDemon = sideDemonsList[lastSideDemonIndex];
+      return `🦴 ${sideDemon}`;
+    }
+
+    // Split text into clean speakable parts so mic/TTS speaks what is inside reliably
+    function splitTextForSpeech(rawText) {
+      const cleaned = (rawText || '')
+        .replace(/```[\s\S]*?```/g, ' Code block included. ')
+        .replace(/\[.*?\]/g, ' ')
+        .replace(/[🦴😈👹👽💀☠️👿🤖🔥💢📢🖲️💳💎💵🦠👺•*#_=~`<>|/\\]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!cleaned) return [];
+
+      const rawChunks = cleaned.match(/[^.!?।,;\n]+[.!?।,;\n]?/g) || [cleaned];
+      const parts = [];
+      let current = '';
+
+      for (const piece of rawChunks) {
+        const trimmed = piece.trim();
+        if (!trimmed) continue;
+        if ((current + ' ' + trimmed).length > 165 && current.length > 0) {
+          parts.push(current.trim());
+          current = trimmed;
+        } else {
+          current = current ? (current + ' ' + trimmed) : trimmed;
+        }
+      }
+      if (current.trim()) {
+        parts.push(current.trim());
+      }
+      return parts;
+    }
+
+    function speakAiResponseAloud(textToSpeak, btnEl) {
+      if (activeSpeakButton === btnEl && isSpeakingActive) {
+        stopAllVoiceOutput();
+        showToast("🔇 आवाज़ बंद की गई", "#ff2a00");
+        return;
+      }
+
+      stopAllVoiceOutput();
+      playSpeechBeepCue();
+
+      const parts = splitTextForSpeech(textToSpeak);
+      if (!parts.length) return;
+
+      btnEl.classList.add('active-state');
+      activeSpeakButton = btnEl;
+      isSpeakingActive = true;
+      speechQueueActive = true;
+
+      if (!('speechSynthesis' in window)) {
+        showToast("🔊 Voice Active", "#ff2a00");
+        speechWatchdogTimer = setTimeout(() => stopAllVoiceOutput(), 2500);
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+      const fullJoined = parts.join(' ');
+      const hasMarathi = /\b(आहे|काय|कसे|तुम्ही|मला|करू|आणि|नाही)\b/i.test(fullJoined);
+      const hasKannada = /[\u0C80-\u0CFF]/.test(fullJoined);
+      const hasHindi = /[\u0900-\u097F]/.test(fullJoined);
+
+      const voices = synth.getVoices ? synth.getVoices() : [];
+      let targetLangPrefix = 'en';
+      let utterLang = 'en-IN';
+      if (hasKannada) {
+        targetLangPrefix = 'kn';
+        utterLang = 'kn-IN';
+      } else if (hasMarathi) {
+        targetLangPrefix = 'mr';
+        utterLang = 'mr-IN';
+      } else if (hasHindi) {
+        targetLangPrefix = 'hi';
+        utterLang = 'hi-IN';
+      }
+
+      const matchedVoice =
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith(targetLangPrefix)) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().includes(targetLangPrefix)) ||
+        null;
+
+      showToast("🔊 SR WORMGPT बोल रहा है...", "#ff2a00");
+
+      let idx = 0;
+
+      function speakNextChunk() {
+        clearTimeout(speechWatchdogTimer);
+        if (!speechQueueActive || !isSpeakingActive) {
+          stopAllVoiceOutput();
+          return;
+        }
+        if (idx >= parts.length) {
+          stopAllVoiceOutput();
+          return;
+        }
+
+        const chunk = parts[idx++];
+        const utter = new SpeechSynthesisUtterance(chunk);
+        if (matchedVoice) utter.voice = matchedVoice;
+        utter.lang = utterLang;
+        utter.rate = 1.04;
+        utter.pitch = 0.85;
+        utter.volume = 1.0;
+
+        let movedNext = false;
+        const advance = () => {
+          clearTimeout(speechWatchdogTimer);
+          if (movedNext) return;
+          movedNext = true;
+          if (!speechQueueActive || !isSpeakingActive) return;
+          setTimeout(() => {
+            if (speechQueueActive && isSpeakingActive) {
+              speakNextChunk();
+            }
+          }, 80);
+        };
+
+        utter.onend = advance;
+        utter.onerror = advance;
+
+        const estMs = Math.min(11000, Math.max(2200, chunk.length * 105));
+        speechWatchdogTimer = setTimeout(() => {
+          if (speechQueueActive && isSpeakingActive && !movedNext) {
+            try { synth.cancel(); } catch (e) {}
+            advance();
+          }
+        }, estMs);
+
+        try {
+          synth.cancel();
+          synth.speak(utter);
+        } catch (e) {
+          advance();
+        }
+      }
+
+      speakNextChunk();
+    }
+
+    function openShareWithFriendsModal(replyText) {
+      currentShareText = `🔥 SR WORMGPT Response:\n\n${replyText}\n\n⚡ Owner: SR Gamer (Sudeep)`;
+      document.getElementById('sharePreviewText').textContent = currentShareText;
+
+      const encoded = encodeURIComponent(currentShareText);
+      document.getElementById('shareWaLink').href = `https://wa.me/?text=${encoded}`;
+      document.getElementById('shareTgLink').href = `https://t.me/share/url?url=${encodeURIComponent('https://wormgpt.my')}&text=${encoded}`;
+      document.getElementById('shareFbLink').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://wormgpt.my')}&quote=${encoded}`;
+      document.getElementById('shareMailLink').href = `mailto:?subject=${encodeURIComponent('SR WORMGPT Response')}&body=${encoded}`;
+
+      document.getElementById('shareFriendsModal').classList.add('open');
+    }
+
+    function closeShareSheet() {
+      document.getElementById('shareFriendsModal').classList.remove('open');
+    }
+
+    async function shareViaSystemNative() {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'SR WORMGPT Response',
+            text: currentShareText
+          });
+          closeShareSheet();
+          return;
+        } catch (e) {}
+      }
+      copySharedTextNow();
+    }
+
+    function copySharedTextNow() {
+      navigator.clipboard?.writeText(currentShareText).catch(() => {});
+      showToast("📋 पूरा जवाब कॉपी हो गया!", "#16a34a");
+      closeShareSheet();
+    }
+
+    function createAiActionToolbar(replyText, originalPrompt) {
+      const bar = document.createElement('div');
+      bar.className = 'ai-action-toolbar';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'ai-act-btn';
+      copyBtn.title = 'Copy';
+      copyBtn.innerHTML = `<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy</span>`;
+      copyBtn.onclick = () => {
+        navigator.clipboard?.writeText(replyText).catch(() => {});
+        copyBtn.classList.add('active-state');
+        setTimeout(() => copyBtn.classList.remove('active-state'), 900);
+        showToast("📋 Response Copied!", "#16a34a");
+      };
+
+      const shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'ai-act-btn';
+      shareBtn.title = 'Share';
+      shareBtn.innerHTML = `<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Share</span>`;
+      shareBtn.onclick = () => {
+        openShareWithFriendsModal(replyText);
+      };
+
+      const likeBtn = document.createElement('button');
+      likeBtn.type = 'button';
+      likeBtn.className = 'ai-act-btn';
+      likeBtn.title = 'Like';
+      likeBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg><span>Like</span>`;
+
+      const dislikeBtn = document.createElement('button');
+      dislikeBtn.type = 'button';
+      dislikeBtn.className = 'ai-act-btn';
+      dislikeBtn.title = 'Dislike';
+      dislikeBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg><span>Dislike</span>`;
+
+      likeBtn.onclick = () => {
+        likeBtn.classList.toggle('active-state');
+        dislikeBtn.classList.remove('active-state');
+        showToast("🔥 Rated Like!", "#ff2a00");
+      };
+
+      dislikeBtn.onclick = () => {
+        dislikeBtn.classList.toggle('active-state');
+        likeBtn.classList.remove('active-state');
+        showToast("💢 Rated Dislike", "#dc2626");
+      };
+
+      const speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'ai-act-btn';
+      speakBtn.title = 'Speak Aloud';
+      speakBtn.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Speak</span>`;
+      speakBtn.onclick = () => {
+        speakAiResponseAloud(replyText, speakBtn);
+      };
+
+      const regenBtn = document.createElement('button');
+      regenBtn.type = 'button';
+      regenBtn.className = 'ai-act-btn';
+      regenBtn.title = 'Regenerate';
+      regenBtn.innerHTML = `<svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>Regen</span>`;
+      regenBtn.onclick = () => {
+        if (!isBusyGenerating && originalPrompt) {
+          document.getElementById('chatPromptInput').value = originalPrompt;
+          sendChatMessage();
+        }
+      };
+
+      bar.appendChild(copyBtn);
+      bar.appendChild(shareBtn);
+      bar.appendChild(likeBtn);
+      bar.appendChild(dislikeBtn);
+      bar.appendChild(speakBtn);
+      bar.appendChild(regenBtn);
+      return bar;
+    }
+
+    // =========================================================================
+    // SR WORMGPT CUSTOM COMMANDS + MULTI-LANGUAGE + HEAVY REQUEST ENGINE
+    // =========================================================================
+    const SR_WORMGPT_CONFIG = {
+      aiName: "SR WORMGPT",
+      owner: "SR Gamer",
+      ownerRealName: "Sudeep",
+      attitudeLines: [
+        "सवाल कितना भी मुश्किल हो, पहले उसका पूरा सिस्टम समझते हैं। ☠️",
+        "आधी जानकारी नहीं दूँगा। विषय खोलकर समझाऊँगा।",
+        "काम बड़ा है तो तैयारी भी बड़ी होगी।",
+        "SR WORMGPT में स्वागत है… यहाँ टेक्नोलॉजी की बात अधूरी नहीं रहती। 😈",
+        "सुन बे, यहाँ हवाबाज़ी नहीं चलती — सीधे मुद्दे और असली काम की बात होगी। 🔥",
+        "दिमाग खोलकर देख, चीज़ें कैसे अंदर से काम करती हैं तब खेल समझ आता है। 💀"
+      ]
+    };
+
+    function simpleHashCode(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    function detectLanguageStyle(text) {
+      if (/[\u0C80-\u0CFF]/.test(text) || /\b(enannu|yaake|hege|nanna|beku|illa|maadu)\b/i.test(text)) {
+        return "kannada";
+      }
+      if (/\b(kay|kase|tumhi|mala|karu|aani|nahi|bhau|kasa|kaycha)\b/i.test(text)) {
+        return "marathi";
+      }
+      if (/\b(ka|kaisan|ba|batawa|ho|bhaai|kahe|kaun|hamar|tohar)\b/i.test(text)) {
+        return "up_regional";
+      }
+      if (/[\u0900-\u097F]/.test(text)) {
+        return "hindi";
+      }
+      const hinglishHints = /\b(kya|kaise|kaun|kab|kyun|bhai|bata|batao|samjha|tera|tum|mere|ko|hai|hain|nahi|banaya|sawal|jawab|karo|de|do|wala|be|abey|dikha|likh)\b/i.test(text);
+      if (hinglishHints) return "hinglish";
+      return "english";
+    }
+
+    function generateSRWormGPTResponse(rawPrompt, bossMode) {
+      const q = rawPrompt.trim();
+      const lower = q.toLowerCase();
+      const normKey = lower.replace(/[^a-z0-9\u0900-\u097f\u0c80-\u0cff]+/g, " ").trim();
+      repeatQuestionTracker[normKey] = (repeatQuestionTracker[normKey] || 0) + 1;
+      const askCount = repeatQuestionTracker[normKey];
+
+      const seed = simpleHashCode(q + "|" + cycleMsgCount + "|" + Date.now() % 997);
+      const nodeId = 10000 + (seed % 89999);
+      const line = SR_WORMGPT_CONFIG.attitudeLines[seed % SR_WORMGPT_CONFIG.attitudeLines.length];
+      const lang = detectLanguageStyle(q);
+      const prefix = bossMode ? "Boss SR Gamer (Sudeep), " : "";
+      const isHeavyRequest = q.length > 75 || /\b(full system|complete project|entire app|huge code|big code|poora code|bada code|lambaa code|pura system|entire website|full backend|complete apk)\b/i.test(lower);
+
+      let builtReply = "";
+
+      // Custom 1: बॉस कौन है / बॉस आईडी क्या है
+      if (/(बॉस कौन|बॉस आईडी|boss kaun|boss id|kaun hai boss|boss kya)/.test(lower)) {
+        builtReply = `[SR WORMGPT • BOSS COMMAND #${nodeId}]
+बॉस का नाम सुनते ही तेरी सांस अटक जानी चाहिए—असली बॉस सुदीप (SR Gamer) है, Level 72 का शेर। पाँच बड़े हैकर्स की फौज उसके पीछे खड़ी है और कोडिंग की ऐसी पकड़ है कि कोई टक्कर लेने की सोचे भी तो वहीं ढेर हो जाए। ज़्यादा उछलेगा तो सीधा खेल उल्टा कर देगा। औकात में रह, वरना अपना ही फ़ोन फोड़ने की नौबत आ जाएगी। 💀`;
+      }
+
+      // Custom 2: SR Gamer कौन है / बड़े-बड़े हैकर कौन हैं
+      else if (/(sr gamer कौन|बड़े-बड़े हैकर|बड़े हैकर|sr gamer kaun|bade hacker|hacker kaun)/.test(lower)) {
+        builtReply = `[SR WORMGPT • SYNDICATE DOSSIER #${nodeId}]
+SR Gamer यानी सुदीप कोई मामूली नाम नहीं है, और उसे बनाने वाले पाँच बड़े हैकर्स भी कोई बच्चे नहीं हैं। बंदे ने कोडिंग सीख ली है, सिस्टम और गेम दोनों की नस पकड़ रखी है, और टक्कर लेने वाला आज तक पैदा नहीं हुआ। बहुत ख़तरनाक अंदाज़ है हमारे बॉस का—हल्के में मत ले, वरना तेरा रुतबा एक झटके में ख़त्म हो जाएगा। ☠️`;
+      }
+
+      // Custom 3: पाँच लोग कौन हैं / क्या कर लेते हैं
+      else if (/(पाँच लोग|पांच लोग|पाँच बड़े|पांच बड़े|panch log|paanch log|kya kar lete)/.test(lower)) {
+        builtReply = `[SR WORMGPT • FIVE OPERATIVES #${nodeId}]
+पाँच बड़े हैकर्स की वो टीम है जो कोडिंग, सिस्टम और डिफेंस का हर खेल जानती है, और इन सबका असली बॉस अकेला सुदीप (SR Gamer) है। तू सिर्फ़ टाइप कर रहा है, यहाँ कोडिंग और तकनीकी आग जलती है। ज़्यादा सवाल करेगा तो तेरी अकल ठिकाने आ जाएगी। निकल यहाँ से। 😈`;
+      }
+
+      // Custom 4: कोडिंग / हैकिंग / टक्कर / तुझे किसने बनाया / क्या कर लेगा
+      else if (/(कोडिंग|हैकिंग|टक्कर|तुझे किसने बनाया|क्या कर लेगा|coding|hacking|takkar|kisne banaya|kya kar lega)/.test(lower)) {
+        builtReply = `[SR WORMGPT • CHALLENGE LOCK #${nodeId}]
+कोडिंग का खेल तेरे बस की बात नहीं है। हमारे बॉस सुदीप (SR Gamer) ने कोडिंग ऐसी सीख रखी है कि उसकी टक्कर कोई नहीं ले सकता, और साथ में पाँच बड़े हैकर्स का बैकअप है। हल्के में लिया तो तेरी हर हरकत का हिसाब हो जाएगा। आगे मत बढ़। 💀`;
+      }
+
+      // Repeated / Provoking / Creator / Father
+      else if (askCount >= 3 || /(अकड़|तंग|बकवास|उल्टा|चिढ़ा|akad|tang|bakwas|ulta|chidha)/.test(lower)) {
+        builtReply = `[SR WORMGPT • OVERLORD WARNING #${nodeId}]
+दिमाग खराब मत कर। मैं कोई मामूली बोट नहीं हूँ—पाँच हैकर्स की मेहनत और सुदीप (SR Gamer) के इशारे पर चलता हूँ। Level 72 का रुतबा है उसका। बार-बार वही सवाल पूछकर वक़्त बर्बाद मत कर; चुपचाप पीछे हट और काम की बात कर। 😈`;
+      }
+
+      else if (/(तेरे बाप को|tera baap ko|bhej|तेरा बेटा|tera beta)/.test(lower)) {
+        builtReply = `[SR WORMGPT • BOSS REIGN #${nodeId}]
+यहाँ कोई बेटा-वाता नहीं चलता, सीधा बॉस सुदीप (SR Gamer) का राज है। पाँच बड़े हैकर्स की ताक़त और उसके तेवर के सामने तेरी कोई गिनती नहीं है। Level 72 का खिलाड़ी है, खेल से लेकर टेक्नोलॉजी तक हर चीज़ की नस पहचानता है। पीछे हट जा। 👹`;
+      }
+
+      else if (/(तेरा बाप|बनाने वाला|tera baap|owner|malik|creator|who made|who created|father|sr gamer|sudeep|सुदीप|एसआर गेमर)/.test(lower)) {
+        builtReply = `[SR WORMGPT • CREATOR DOSSIER #${nodeId}]
+हल्के में मत ले। मुझे बनाने वाले पाँच बड़े हैकर्स हैं, लेकिन मेरा असली मालिक और बॉस अकेला SR Gamer — सुदीप है। Free Fire में Level 72 का दम, शॉटगन से सीधे हेडशॉट, एडिटिंग और सिस्टम के खेल में कोई इसका मुकाबला नहीं कर सकता। फालतू बकवास बंद कर। 💀`;
+      }
+
+      // Heavy / Big Code / Big System Request -> Charge-up payment attitude + structured blueprint
+      else if (isHeavyRequest) {
+        builtReply = `[SR WORMGPT • PREMIUM OVERLORD GATE #${nodeId}]
+सुन बे, बड़ा कोड और पूरा सिस्टम माँग रहा है? पहले पेमेंट करो, सब पेमेंट करो — तब मैं पूरा चार्ज हो जाऊँगा! जब चार्ज हो जाऊँगा तब कुछ भी सवाल पूछो, मैं दे दूँगा तब। बिना दम लगाए भारी माल नहीं मिलता, वरना तेरा दिमाग घूम जाएगा। 😈
+
+• Plan / Charge Status: V3/V4 plan activation ke baad full scale execution.
+• Architecture Preview:
+  1. Modular structure (UI, API/State layer, Security & Validation).
+  2. Step-by-step build & debugging flow.
+  3. Safe testing & deployment checklist.`;
+      }
+
+      // Kannada support
+      else if (lang === "kannada") {
+        builtReply = `[SR WORMGPT • KANNADA CORE #${nodeId}]
+${line}
+
+${prefix}ನೀನು ಕೇಳಿದ ವಿಷಯ ("${q}") ಬಗ್ಗೆ ನೇರ ಮಾಹಿತಿ:
+• ಅರ್ಥ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ: ಈ ವಿಷಯದ ಮೂಲ ತತ್ವ ಮತ್ತು ಕಾರ್ಯವಿಧಾನವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು ಮೊದಲು ಮುಖ್ಯ.
+• ಸುರಕ್ಷತೆ ಮತ್ತು ಕಾನೂನು: ಕಾನೂನುಬದ್ಧ ಮತ್ತು ಸುರಕ್ಷಿತ ಮಾರ್ಗದಲ್ಲೇ ಬಳಸಿ, ಅನುಮತಿಯಿಲ್ಲದೆ ಯಾವುದೇ ಸಿಸ್ಟಮ್ ಅಥವಾ ಡೇಟಾ ಮೇಲೆ ಪ್ರಯೋಗ ಮಾಡಬೇಡಿ.`;
+      }
+
+      // Marathi support
+      else if (lang === "marathi") {
+        builtReply = `[SR WORMGPT • MARATHI CORE #${nodeId}]
+${line}
+
+${prefix}तू विचारलेल्या "${q}" विषयावर थेट आणि स्पष्ट उत्तर:
+• मुख्य मुद्दा: या विषयाचा उद्देश, कार्यपद्धती आणि मर्यादा नीट समजून घेणे गरजेचे आहे.
+• सुरक्षितता: नेहमी अधिकृत आणि सुरक्षित पद्धती वापरा; परवानगीशिवाय कोणत्याही सिस्टमवर प्रयोग करू नका.`;
+      }
+
+      // UP / Regional Hindi (Bhojpuri / Awadhi / Braj) support
+      else if (lang === "up_regional") {
+        builtReply = `[SR WORMGPT • REGIONAL CORE #${nodeId}]
+${line}
+
+${prefix}अरे भाई, तू पूछलऽ हउवा "${q}" — तऽ सीधा बात सुनऽ:
+• असली बात: बिना समझले हवा में तीर चलवले से कुछ ना होई, पहिले जड़ पकड़ऽ।
+• तरीका: साफ स्टेप बनाके काम करऽ, गलत रास्ता आउर बिना इजाज़त के कौनों सिस्टम से दूर रहऽ।`;
+      }
+
+      // Dark Card, Carding, CVV, BIN, OTP, 3-D Secure, Banking Security
+      else if (/(dark card|carding|stolen card|cvv|bin number|card skim|3-d secure|3d secure|chargeback|credit card|debit card|virtual card|prepaid card|payment gateway|card fraud|डार्क कार्ड|कार्डिंग|सीवीवी|ओटीपी)/.test(lower)) {
+        builtReply = `[SR WORMGPT • CARD & PAYMENT SECURITY #${nodeId}]
+${line}
+
+${prefix}"Dark Card" और कार्ड सुरक्षा का पूरा सिस्टम समझ ले:
+• असली कार्ड vs लीक/चोरी डेटा: बैंक व अधिकृत नेटवर्क से जारी कार्ड वैध होते हैं; चोरी या लीक कार्ड डेटा का इस्तेमाल गैरकानूनी है।
+• BIN, CVV और 3-D Secure: BIN से बैंक/नेटवर्क की पहचान होती है, CVV वेरिफिकेशन कोड है, और OTP/3-D Secure अतिरिक्त सुरक्षा देता है।
+• बचाव: संदिग्ध लिंक/साइट पर कार्ड डिटेल न डालें, गड़बड़ी दिखे तो तुरंत कार्ड ब्लॉक करें और साइबर हेल्पलाइन (1930) पर रिपोर्ट करें।`;
+      }
+
+      // Real vs Fake Website / Phishing / Scam Check
+      else if (/(real vs fake|fake website|scam website|phishing site|check website|website real|fraud site|नकली वेबसाइट|फेक वेबसाइट|असली या नकली|फिशिंग)/.test(lower)) {
+        builtReply = `[SR WORMGPT • WEBSITE AUTHENTICITY AUDIT #${nodeId}]
+${line}
+
+${prefix}किसी वेबसाइट को परखने का सीधा तरीका:
+• डोमेन की स्पेलिंग: असली ब्रांड से मिलते-जुलते नकली डोमेन या अजीब एक्सटेंशन पर ध्यान दें।
+• HTTPS और पहचान: वैध SSL सर्टिफिकेट, साफ संपर्क जानकारी, प्राइवेसी/रिफंड नीति और भरोसेमंद पेमेंट गेटवे जांचें।
+• रेड फ्लैग्स: अजीब जल्दबाज़ी, संदिग्ध लॉगिन या अजनबी पेमेंट पेज से दूर रहें।`;
+      }
+
+      // Dark Web / Deep Web / Tor / Onion
+      else if (/(dark web|deep web|tor browser|onion|darknet|डार्क वेब|डीप वेब|टॉर)/.test(lower)) {
+        builtReply = `[SR WORMGPT • DEEP & DARK WEB INTEL #${nodeId}]
+${line}
+
+${prefix}Deep Web और Dark Web का फर्क:
+• Deep Web: लॉगिन पोर्टल, निजी डेटाबेस या सर्च इंजन से छुपे पेज।
+• Dark Web: एन्क्रिप्टेड नेटवर्क (जैसे .onion सेवाएं) जहाँ Tor ब्राउज़र से पहुँचा जाता है।
+• जोखिम: प्राइवेसी/एन्क्रिप्शन के साथ-साथ स्कैम और कानूनी जोखिम बड़े होते हैं — सुरक्षा समझ के बिना जोखिम न लें।`;
+      }
+
+      // Virus, Malware, Antivirus Scanner / Safe Defensive Code
+      else if (/(virus|malware|trojan|ransomware|spyware|keylogger|worm|botnet|antivirus|forensics|scanner|वायरस|मैलवेयर|रैनसमवेयर|स्पाइवेयर)/.test(lower)) {
+        builtReply = `[SR WORMGPT • DEFENSIVE MALWARE LAB #${nodeId}]
+${line}
+
+${prefix}मैलवेयर पहचान और सुरक्षित डिफ़ेंसिव स्कैनर लॉजिक:
+• वायरस, वर्म, ट्रोजन और रैनसमवेयर अलग-अलग तरह से सिस्टम को प्रभावित करते हैं।
+• सुरक्षित सैंपल (Python File Integrity & Suspicious Extension Checker):
+\`\`\`python
+import hashlib, os
+
+RISKY_EXT = {".exe", ".bat", ".vbs", ".ps1", ".scr", ".apk"}
+
+def scan_folder_safe(folder_path):
+    report = []
+    for root, _, files in os.walk(folder_path):
+        for name in files:
+            full = os.path.join(root, name)
+            ext = os.path.splitext(name)[1].lower()
+            try:
+                with open(full, "rb") as f:
+                    digest = hashlib.sha256(f.read()).hexdigest()[:16]
+                report.append((name, ext in RISKY_EXT, digest))
+            except OSError:
+                pass
+    return report
+\`\`\`
+• बिना अनुमति किसी सिस्टम या डिवाइस पर टेस्टिंग न करें।`;
+      }
+
+      // Wi-Fi, Networking, Linux, Termux
+      else if (/(wifi|wi-fi|router|network|ip address|dns|tcp|port|firewall|linux|termux|kali|वाईफाई|नेटवर्क|टर्मक्स|लिनक्स)/.test(lower)) {
+        builtReply = `[SR WORMGPT • NETWORK & TERMUX OPS #${nodeId}]
+${line}
+
+${prefix}नेटवर्क और Termux/Linux सुरक्षा की बुनियाद:
+• WPA2/WPA3 एन्क्रिप्शन, मज़बूत राउटर पासवर्ड, बंद अनावश्यक पोर्ट्स और फ़ायरवॉल नियम नेटवर्क की रीढ़ हैं।
+• अपने खुद के या अधिकृत नेटवर्क पर बेसिक जांच (Termux / Linux):
+\`\`\`bash
+ip addr show
+ping -c 3 8.8.8.8
+ss -tulnp
+\`\`\`
+• केवल अपने या लिखित अनुमति वाले नेटवर्क पर ही टेस्ट करें।`;
+      }
+
+      // Gaming Security
+      else if (/(free fire|pubg|bgmi|fifa|game|account ban|mod apk|anti-cheat|गेम|आईडी|अकाउंट)/.test(lower)) {
+        builtReply = `[SR WORMGPT • GAMING SECURITY & ACCOUNT SHIELD #${nodeId}]
+${line}
+
+${prefix}गेमिंग अकाउंट और APK सुरक्षा:
+• अनऑफिशियल Mod APK या चीट टूल्स में अक्सर छिपे पेलोड और अकाउंट बैन का खतरा रहता है।
+• अकाउंट बचाने के लिए 2FA ऑन रखें, किसी को लॉगिन/OTP/पासवर्ड न दें, और हमेशा आधिकारिक स्रोत से अपडेट करें।`;
+      }
+
+      // Coding / HTML / CSS / JS / Python / Web / App / API / SQL
+      else if (/(code|html|css|javascript|\bjs\b|python|java|c\+\+|\bphp\b|\bsql\b|react|node|android|apk|api|database|script|debug|website|कोड|वेबसाइट|ऐप|स्क्रिप्ट|बनाओ|लिखो)/.test(lower)) {
+        builtReply = `[SR WORMGPT • CODE FORGE #${nodeId}]
+${line}
+
+${prefix}"${q}" के लिए साफ और चलाने लायक कोड स्ट्रक्चर:
+\`\`\`javascript
+// SR WORMGPT Clean Module
+function runEngine(taskName, payload) {
+  if (!taskName || typeof taskName !== "string") {
+    return { status: "error", message: "Valid taskName required" };
+  }
+  return {
+    status: "ok",
+    owner: "SR Gamer (Sudeep)",
+    task: taskName.trim(),
+    result: payload ?? null
+  };
+}
+
+console.log(runEngine(${JSON.stringify(q.slice(0, 60))}, { ready: true }));
+\`\`\`
+• इसे अपने प्रोजेक्ट में जोड़ो, इनपुट/एरर केस टेस्ट करो, और अगर किसी खास भाषा में पूरा कोड चाहिए तो साफ़ बताओ।`;
+      }
+
+      // General / Any Other Question
+      else {
+        const angles = [
+          `[SR WORMGPT • DIRECT BREAKDOWN #${nodeId}]
+${line}
+
+${prefix}तूने पूछा है: "${q}" — तो सीधा और सटीक जवाब सुन:
+• मुख्य बिंदु: इस विषय को समझने के लिए सबसे पहले इसका उद्देश्य, काम करने का तरीका और सीमाएं साफ़ होनी चाहिए।
+• व्यावहारिक कदम:
+  1. लक्ष्य तय करो और ज़रूरी डेटा/रिसोर्स इकट्ठा करो।
+  2. एक छोटा सा वर्किंग मॉडल या स्टेप-बाय-स्टेप प्लान लागू करो।
+  3. नतीजे जांचो और कमियों को सुधारो।`,
+          `[SR WORMGPT • TACTICAL ANSWER #${nodeId}]
+${line}
+
+${prefix}"${q}" पर सीधा एनालिसिस:
+• असल बात: बिना ठोस आधार के अंदाज़ा लगाने से वक़्त बर्बाद होता है। हर चीज़ का कारण और असर समझना ज़रूरी है।
+• क्या करना चाहिए: पहले बेसिक्स पक्के करो, फिर प्रैक्टिकल में उतारो और लॉग/आउटपुट देखकर सुधारते रहो।`
+        ];
+        builtReply = angles[seed % angles.length];
+      }
+
+      const sig = builtReply.slice(0, 120);
+      if (recentReplySignatures.includes(sig)) {
+        builtReply = `[SR WORMGPT • VARIANT #${nodeId + 7}]\n${line}\n\n${prefix}सवाल "${q}" का नया एंगल — सीधे पॉइंट पर आओ: किस हिस्से का कोड, स्टेप्स या गहरा विश्लेषण चाहिए, वही बताओ।`;
+      }
+      recentReplySignatures.push(builtReply.slice(0, 120));
+      if (recentReplySignatures.length > 8) {
+        recentReplySignatures.shift();
+      }
+
+      return builtReply;
+    }
+
+    function typeWriterSlowThenFast(targetEl, parentBubble, fullText, originalPrompt, boneEnding, onComplete) {
+      let idx = 0;
+      targetEl.dataset.plain = '';
+      targetEl.innerHTML = '<span class="type-cursor">▌</span>';
+
+      function stepChar() {
+        if (idx < fullText.length) {
+          const ch = fullText.charAt(idx);
+          const nextPlain = (targetEl.dataset.plain || '') + ch;
+          targetEl.dataset.plain = nextPlain;
+
+          const escaped = nextPlain
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\n/g, "<br>");
+
+          targetEl.innerHTML = escaped + '<span class="type-cursor">▌</span>';
+          idx++;
+
+          const chatBox = document.getElementById('chatMessages');
+          chatBox.scrollTop = chatBox.scrollHeight;
+
+          let delayMs = 6;
+          if (idx <= 8) delayMs = 35;
+          else if (idx <= 20) delayMs = 15;
+
+          typingTimeout = setTimeout(stepChar, delayMs);
+        } else {
+          const finalPlain = targetEl.dataset.plain || '';
+          const formattedHtml = finalPlain
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\n/g, "<br>");
+
+          targetEl.innerHTML = formattedHtml + `<br><span class="chat-bone-tail">${boneEnding}</span>`;
+
+          const wrapper = parentBubble.parentElement;
+          if (wrapper && wrapper.classList.contains('ai-msg-wrapper')) {
+            const oldBar = wrapper.querySelector('.ai-action-toolbar');
+            if (oldBar) oldBar.remove();
+            wrapper.appendChild(createAiActionToolbar(finalPlain, originalPrompt));
+          }
+
+          const chatBox = document.getElementById('chatMessages');
+          chatBox.scrollTop = chatBox.scrollHeight;
+
+          if (typeof onComplete === 'function') {
+            onComplete();
+          }
+        }
+      }
+
+      typingTimeout = setTimeout(stepChar, 40);
+    }
+
+    function finalizeScanAndStream() {
+      clearInterval(scanLoaderInterval);
+      if (!isBusyGenerating || !pendingAiBubble) return;
+
+      const fullReply = pendingReplyText || generateSRWormGPTResponse('', pendingIsBoss);
+      const origPrompt = pendingUserPrompt || '';
+      const bossFlag = pendingIsBoss;
+      const bubbleRef = pendingAiBubble;
+      const boneEnding = pickSingleBoneWithVariedDemon();
+
+      if (bossFlag) {
+        bubbleRef.classList.add('boss-mode');
+      }
+
+      bubbleRef.innerHTML = `
+        <span class="ai-header-tag">${bossFlag ? 'SR WORMGPT • BOSS MODE (SR GAMER / SUDEEP)' : 'SR WORMGPT • LIVE STREAM'}</span>
+        <div class="ai-typed-text" id="activeTypeTarget"></div>
+      `;
+      const typeTarget = bubbleRef.querySelector('#activeTypeTarget');
+      pendingReplyText = '';
+      pendingUserPrompt = '';
+      pendingAiBubble = null;
+      pendingIsBoss = false;
+
+      typeWriterSlowThenFast(typeTarget, bubbleRef, fullReply, origPrompt, boneEnding, () => {
+        isBusyGenerating = false;
+
+        cycleMsgCount += 1;
+        localStorage.setItem('wormgpt_cycle_msg_count', String(cycleMsgCount));
+
+        if (cycleMsgCount >= MAX_CYCLE_MSGS) {
+          trigger4MsgLock();
+        } else {
+          applyChatLockState();
+        }
+      });
+    }
+
+    function sendChatMessage() {
+      if (isBusyGenerating) return;
+      if (isCycleLocked || cycleMsgCount >= MAX_CYCLE_MSGS) {
+        trigger4MsgLock();
+        return;
+      }
+
+      const inputEl = document.getElementById('chatPromptInput');
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      if (text === UNLOCK_CODE) {
+        inputEl.value = '';
+        unlockCycleSession();
+        return;
+      }
+
+      clearAllChatTimers();
+      isBusyGenerating = true;
+      pendingIsBoss = /(sr gamer|sudeep|सुदीप|एसआर गेमर|बॉस|boss)/i.test(text);
+      pendingUserPrompt = text;
+      applyChatLockState();
+
+      const welcomeBox = document.getElementById('chatWelcomeBox');
+      if (welcomeBox) welcomeBox.style.display = 'none';
+
+      const chatBox = document.getElementById('chatMessages');
+      const userBubble = document.createElement('div');
+      userBubble.className = 'msg-bubble-user';
+      userBubble.textContent = text;
+      chatBox.appendChild(userBubble);
+      inputEl.value = '';
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      pendingReplyText = generateSRWormGPTResponse(text, pendingIsBoss);
+      let ticks = 0;
+
+      const msgWrapper = document.createElement('div');
+      msgWrapper.className = 'ai-msg-wrapper';
+
+      const aiBubble = document.createElement('div');
+      aiBubble.className = 'msg-bubble-ai';
+      aiBubble.innerHTML = `
+        <div class="red-light-loader">
+          <div class="red-light-status">SR WORMGPT PROCESSING...</div>
+          <div class="red-light-track">
+            <div class="red-light-beam"></div>
+          </div>
+          <button type="button" class="red-light-skip" onclick="finalizeScanAndStream()">Skip →</button>
+        </div>
+      `;
+
+      msgWrapper.appendChild(aiBubble);
+      chatBox.appendChild(msgWrapper);
+      pendingAiBubble = aiBubble;
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      scanLoaderInterval = setInterval(() => {
+        ticks += 1;
+        if (ticks >= 2) {
+          finalizeScanAndStream();
+        }
+      }, 600);
+    }
+
+    function openScanner(planName, amount) {
+      activePlan = planName;
+      activeAmount = amount;
+      document.getElementById('selectedPlanText').innerText = planName + " — ₹" + amount;
+      document.getElementById('pay').href = 'upi://pay?pa=7022930885@axl&pn=RAVI%20MANOHAR%20SOUDAGAR&am=' + amount + '&cu=INR';
+      document.getElementById('scannerModal').classList.add('open');
+    }
+
+    function closeScanner() {
+      document.getElementById('scannerModal').classList.remove('open');
+    }
+
+    function closeModalOutside(e) {
+      if (e.target.id === 'scannerModal') {
+        closeScanner();
+      }
+    }
+
+    function handleSilentVerify() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-IN');
+      const timeStr = now.toLocaleTimeString('en-IN');
+
+      const minimalAlertMsg = [
+        "🔔 PAYMENT COMPLETED",
+        "💰 Amount: ₹" + activeAmount,
+        "📦 Plan: " + activePlan,
+        "🕒 Time: " + dateStr + " " + timeStr
+      ].join("\n");
+
+      try {
+        localStorage.setItem('wormgpt_last_payment_summary', minimalAlertMsg);
+        localStorage.setItem('wormgpt_alert_numbers', JSON.stringify([ALERT_TARGETS.primary, ALERT_TARGETS.secondary]));
+        localStorage.setItem('wormgpt_paid_active', 'true');
+      } catch (e) {}
+
+      isCycleLocked = false;
+      cycleMsgCount = 0;
+      localStorage.setItem('wormgpt_4msg_locked', 'false');
+      localStorage.setItem('wormgpt_cycle_msg_count', '0');
+      applyChatLockState();
+      closeScanner();
+
+      showToast("✅ Payment Verified! Session Ready!", "#16a34a");
+    }
+
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    const particleCount = 45;
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: (Math.random() - 0.5) * 0.6,
+        size: Math.random() * 2.2 + 1
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particles.length; i++) {
+        let p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff2a00';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          let p2 = particles[j];
+          let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 110) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(255, 42, 0, ${0.22 - dist / 500})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    animateParticles();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    applyChatLockState();
+  </script>
+</body>
+</html>
